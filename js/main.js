@@ -24,13 +24,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function toggleTheme() {
-    htmlRoot.classList.add("theming");
-    const isLight = htmlRoot.classList.toggle("light");
-    localStorage.setItem("ma-theme", isLight ? "light" : "dark");
+    const applyTheme = () => {
+      htmlRoot.classList.add("theming");
+      const isLight = htmlRoot.classList.toggle("light");
+      localStorage.setItem("ma-theme", isLight ? "light" : "dark");
+      // Apply the new colours before hover transitions are allowed again.
+      void getComputedStyle(htmlRoot).color;
+      requestAnimationFrame(() => requestAnimationFrame(() => htmlRoot.classList.remove("theming")));
+    };
 
-    setTimeout(() => {
-      htmlRoot.classList.remove("theming");
-    }, 380);
+    if (document.startViewTransition) {
+      document.startViewTransition(applyTheme);
+    } else {
+      applyTheme();
+    }
   }
 
   if (themeToggleBtn) {
@@ -95,6 +102,36 @@ document.addEventListener("DOMContentLoaded", () => {
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
 
+  // Sends through the Resend service first. FormSubmit is the backup if that service is unavailable.
+  async function sendMessage(formData) {
+    try {
+      const response = await fetch("https://portfolio-contact-nu.vercel.app/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(formData)),
+        signal: AbortSignal.timeout(9000),
+      });
+      if (response.ok) return {};
+      if (response.status === 400 || response.status === 429) {
+        const { error } = await response.json();
+        return { error };
+      }
+    } catch {
+      // Service unreachable: use the backup below.
+    }
+
+    const response = await fetch("https://formsubmit.co/ajax/mohammadabushehada2@gmail.com", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: formData,
+    });
+    const result = await response.json();
+    if (!response.ok || result.success === "false") {
+      throw new Error(result.message || "Failed to send message.");
+    }
+    return {};
+  }
+
   if (contactForm) {
     contactForm.addEventListener("submit", async (event) => {
       const formData = new FormData(contactForm);
@@ -103,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (window.location.protocol === "file:") {
         if (formStatus) {
           formStatus.className = "form-feedback is-visible is-success";
-          formStatus.textContent = "Running locally. In production, this delivers messages via FormSubmit.";
+          formStatus.textContent = "Running locally. Messages are sent only from the published site.";
         }
         return;
       }
@@ -121,18 +158,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://formsubmit.co/ajax/mohammadabushehada2@gmail.com", {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-          },
-          body: formData,
-        });
+        const result = await sendMessage(formData);
 
-        const result = await response.json();
-
-        if (!response.ok || result.success === "false") {
-          throw new Error(result.message || "Failed to send message.");
+        if (result.error) {
+          if (formStatus) {
+            formStatus.className = "form-feedback is-visible is-error";
+            formStatus.textContent = result.error;
+          }
+          return;
         }
 
         if (formStatus) {

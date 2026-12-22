@@ -51,10 +51,25 @@ html.light {
   --shadow-hover: 0 22px 45px -10px rgba(19, 25, 32, 0.16), 0 0 20px rgba(183, 125, 76, 0.15);
 }
 
-/* Theme Switching Smooth Transition */
+/* Theme switching: colours change at once and the browser fades one page snapshot,
+   which is far cheaper than animating every element. */
 html.theming,
-html.theming * {
-  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease !important;
+html.theming *,
+html.theming *::before,
+html.theming *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }
 
 /* --- Base & Reset --- */
@@ -485,7 +500,6 @@ html.light .navbar-toggler-icon {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 2.2rem;
-  backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
 }
 
@@ -522,7 +536,6 @@ html.light .navbar-toggler-icon {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   padding: 1.3rem 1.4rem;
-  backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
@@ -608,7 +621,6 @@ html.light .navbar-toggler-icon {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 1.5rem 1.7rem;
-  backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
@@ -707,7 +719,6 @@ html.light .navbar-toggler-icon {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 1.7rem;
-  backdrop-filter: blur(14px);
   box-shadow: var(--shadow);
   transition: transform 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
 }
@@ -853,7 +864,6 @@ html.light .navbar-toggler-icon {
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   height: 100%;
-  backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
@@ -917,7 +927,6 @@ html.light .navbar-toggler-icon {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 2rem;
-  backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
 }
 
@@ -982,7 +991,6 @@ html.light .navbar-toggler-icon {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   padding: 1rem 1.3rem;
-  backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
@@ -1036,7 +1044,6 @@ html.light .navbar-toggler-icon {
   border-radius: 2rem;
   padding: 3.2rem 2.2rem;
   text-align: center;
-  backdrop-filter: blur(16px);
   box-shadow: var(--shadow);
 }
 
@@ -1450,19 +1457,6 @@ section[id] {
 .hero-title,
 .section-title {
   text-wrap: balance;
-}
-
-.hero-role {
-  margin-bottom: 0.9rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.hero-role a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
 }
 
 .section-header {

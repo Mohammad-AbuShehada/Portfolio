@@ -11,7 +11,7 @@ A modern, high-performance developer portfolio showcasing full-stack web applica
 - **Dark and light themes** with saved preference and system detection.
 - **Project filter** by area.
 - **Responsive and accessible:** skip link, visible focus, reduced-motion support.
-- **Contact form** through FormSubmit, with an email fallback.
+- **Contact form** through Resend ([contact-api](contact-api)), with FormSubmit and email as backups.
 
 ---
 
@@ -29,11 +29,11 @@ A modern, high-performance developer portfolio showcasing full-stack web applica
 
 | Project | Domain | Key Technologies | Demo / Code |
 | :--- | :--- | :--- | :--- |
-| **Course Points Management System** | Full-Stack | React, ASP.NET Core, PostgreSQL, Neon, Zustand, JWT | [Live Demo](https://mohammad-abushehada.github.io/Portfolio/course-points/) • [Video](https://www.linkedin.com/posts/mohammad-abushehada_softwareengineering-webdevelopment-aspnet-activity-7474705874331025408-t-xp) |
+| **Course Points Management System** | Full-Stack | React, ASP.NET Core, PostgreSQL, Neon, Zustand, JWT | [Live Demo](https://mohammad-abushehada.github.io/Portfolio/course-points/) • [Video](https://www.linkedin.com/posts/mohammad-abushehada_softwareengineering-webdevelopment-aspnet-activity-7474705874331025408-t-xp) • [Repo](https://github.com/Mohammad-AbuShehada/Course-Points-System) |
 | **Log Ingestion & Query Service** | Backend | TypeScript, Fastify, PostgreSQL, Docker, Micro-batching | [GitHub Repo](https://github.com/Mohammad-AbuShehada/log-ingestion-query-service) |
 | **Handwritten Digit Recognition** | AI / ML | Python, PyTorch, Streamlit, MNIST, Hugging Face | [Live Demo](https://huggingface.co/spaces/mohammad147/handwritten-digit-cnn) • [Repo](https://github.com/Mohammad-AbuShehada/handwritten-digit-cnn-pytorch) |
 | **CS Hub (React Edition)** | Frontend / Platform | React, Material UI, JavaScript, REST APIs, Render | [Live App](https://aaup-computer-science.onrender.com/) • [Repo](https://github.com/Mohammad-AbuShehada/AAUP---Computer-Science) |
-| **Moon Storefront** | Frontend / E-Commerce | React, Material UI, Zustand, TanStack Query, Axios | [Live Demo](https://react-project-uixb.onrender.com/) |
+| **Moon Storefront** | Frontend / E-Commerce | React, Material UI, Zustand, TanStack Query, Axios | [Live Demo](https://react-project-uixb.onrender.com/) • [Repo](https://github.com/Mohammad-AbuShehada/react-project) |
 
 ---
 
