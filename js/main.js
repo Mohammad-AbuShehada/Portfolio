@@ -1,183 +1,9 @@
 /**
- * MOHAMMAD ABUSHEHADA — PORTFOLIO JAVASCRIPT
- * Interactive 0-100% Preloader + Enter Button, Smart Cursor with Labels, 3D Tilt Cards, Magnetic Buttons & Scroll Progress
+ * Portfolio behaviour: theme, navigation, project filter, contact form, hero shape, back to top.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // ─── 1. SCROLL PROGRESS BAR ────────────────────────────────────
-  const progressBar = document.getElementById("scroll-progress-bar");
-  window.addEventListener("scroll", () => {
-    if (!progressBar) return;
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progressPercent = (scrollTop / (scrollHeight || 1)) * 100;
-    progressBar.style.width = `${Math.min(progressPercent, 100)}%`;
-  }, { passive: true });
-
-  // ─── 2. INTERACTIVE PRELOADER (0% -> 100% + ENTER BUTTON) ─────────
-  const preloader = document.getElementById("site-preloader");
-  const preloaderBar = document.getElementById("preloader-bar");
-  const preloaderPercent = document.getElementById("preloader-percent");
-  const preloaderStatusRow = document.getElementById("preloader-status-row");
-  const preloaderEnterBtn = document.getElementById("preloader-enter-btn");
-
-  function enterPortfolio() {
-    if (!preloader || preloader.classList.contains("loaded")) return;
-    preloader.classList.add("loaded");
-
-    // Sequential reveal for hero elements
-    const heroReveals = document.querySelectorAll(".hero-section .reveal");
-    heroReveals.forEach((el, index) => {
-      setTimeout(() => {
-        el.classList.add("is-visible");
-      }, index * 100);
-    });
-  }
-
-  if (preloader && preloaderBar && preloaderPercent) {
-    let progress = 0;
-    const interval = setInterval(() => {
-      progress += Math.floor(Math.random() * 9) + 5;
-      if (progress >= 100) {
-        progress = 100;
-        clearInterval(interval);
-        preloaderBar.style.width = "100%";
-        preloaderPercent.textContent = "100%";
-
-        setTimeout(() => {
-          if (preloaderStatusRow) preloaderStatusRow.style.opacity = "0";
-          if (preloaderEnterBtn) {
-            preloaderEnterBtn.classList.add("is-visible");
-            preloaderEnterBtn.focus();
-          }
-        }, 180);
-      } else {
-        preloaderBar.style.width = `${progress}%`;
-        preloaderPercent.textContent = `${progress}%`;
-      }
-    }, 22);
-
-    if (preloaderEnterBtn) {
-      preloaderEnterBtn.addEventListener("click", enterPortfolio);
-    }
-
-    // Keyboard trigger (Enter or Space)
-    window.addEventListener("keydown", (e) => {
-      if ((e.key === "Enter" || e.key === " ") && preloaderEnterBtn && preloaderEnterBtn.classList.contains("is-visible")) {
-        enterPortfolio();
-      }
-    });
-  }
-
-  // ─── 3. INTERACTIVE SMART CURSOR WITH LABELS ──────────────────────
-  const cursorDot = document.getElementById("cursor-dot");
-  const cursorRing = document.getElementById("cursor-ring");
-  const cursorLabel = document.getElementById("cursor-label");
-
-  if (cursorDot && cursorRing && window.matchMedia("(pointer: fine)").matches) {
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
-    let isVisible = false;
-
-    window.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-
-      cursorDot.style.left = `${mouseX}px`;
-      cursorDot.style.top = `${mouseY}px`;
-
-      if (!isVisible) {
-        cursorDot.style.opacity = "1";
-        cursorRing.style.opacity = "1";
-        isVisible = true;
-      }
-    });
-
-    document.addEventListener("mouseleave", () => {
-      cursorDot.style.opacity = "0";
-      cursorRing.style.opacity = "0";
-      isVisible = false;
-    });
-
-    function updateCursorRing() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-
-      cursorRing.style.left = `${ringX}px`;
-      cursorRing.style.top = `${ringY}px`;
-
-      requestAnimationFrame(updateCursorRing);
-    }
-    requestAnimationFrame(updateCursorRing);
-
-    // Dynamic contextual cursor hover labels
-    const interactiveElements = document.querySelectorAll(
-      "a, button, input, textarea, .project-card, .skill-card, .info-card, .cert-item, .filter-tab, .theme-toggle-btn"
-    );
-
-    interactiveElements.forEach((el) => {
-      el.addEventListener("mouseenter", () => {
-        document.body.classList.add("cursor-hover");
-        const customLabel = el.getAttribute("data-cursor");
-        if (customLabel && cursorLabel) {
-          cursorLabel.textContent = customLabel;
-          document.body.classList.add("has-label");
-        }
-      });
-
-      el.addEventListener("mouseleave", () => {
-        document.body.classList.remove("cursor-hover");
-        document.body.classList.remove("has-label");
-        if (cursorLabel) cursorLabel.textContent = "";
-      });
-    });
-  }
-
-  // ─── 4. 3D CARD TILT & DYNAMIC LIGHT EFFECT (60fps) ─────────────
-  const tiltCards = document.querySelectorAll(".js-tilt-card");
-  if (window.matchMedia("(pointer: fine)").matches) {
-    tiltCards.forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -6;
-        const rotateY = ((x - centerX) / centerX) * 6;
-
-        card.style.setProperty("--mouse-x", `${x}px`);
-        card.style.setProperty("--mouse-y", `${y}px`);
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
-      });
-
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)";
-      });
-    });
-  }
-
-  // ─── 5. MAGNETIC BUTTONS ATTRACTION ────────────────────────────
-  const magneticButtons = document.querySelectorAll(".js-magnetic-btn");
-  if (window.matchMedia("(pointer: fine)").matches) {
-    magneticButtons.forEach((btn) => {
-      btn.addEventListener("mousemove", (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - (rect.left + rect.width / 2);
-        const y = e.clientY - (rect.top + rect.height / 2);
-        btn.style.transform = `translate3d(${x * 0.22}px, ${y * 0.22}px, 0)`;
-      });
-
-      btn.addEventListener("mouseleave", () => {
-        btn.style.transform = "translate3d(0, 0, 0)";
-      });
-    });
-  }
-
-  // ─── 6. THEME SWITCHER (Dark / Light) ──────────────────────────
+  // ─── 1. THEME SWITCHER (Dark / Light) ──────────────────────────
   const themeToggleBtn = document.getElementById("theme-toggle");
   const htmlRoot = document.documentElement;
 
@@ -213,39 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initTheme();
 
-  // ─── 7. MOUSE SPOTLIGHT GLOW ───────────────────────────────────
-  const spotlight = document.getElementById("cursor-spotlight");
-  if (spotlight && window.matchMedia("(pointer: fine)").matches) {
-    let spotMouseX = window.innerWidth / 2;
-    let spotMouseY = window.innerHeight / 2;
-    let spotCurrentX = spotMouseX;
-    let spotCurrentY = spotMouseY;
-    let isSpotActive = false;
-
-    window.addEventListener("mousemove", (e) => {
-      spotMouseX = e.clientX;
-      spotMouseY = e.clientY;
-      if (!isSpotActive) {
-        spotlight.style.opacity = "1";
-        isSpotActive = true;
-      }
-    });
-
-    document.addEventListener("mouseleave", () => {
-      spotlight.style.opacity = "0";
-      isSpotActive = false;
-    });
-
-    function renderSpotlight() {
-      spotCurrentX += (spotMouseX - spotCurrentX) * 0.12;
-      spotCurrentY += (spotMouseY - spotCurrentY) * 0.12;
-      spotlight.style.transform = `translate3d(${spotCurrentX}px, ${spotCurrentY}px, 0)`;
-      requestAnimationFrame(renderSpotlight);
-    }
-    requestAnimationFrame(renderSpotlight);
-  }
-
-  // ─── 8. NAVBAR SCROLL & MOBILE CLOSE ───────────────────────────
+  // ─── 2. NAVBAR SCROLL & MOBILE CLOSE ───────────────────────────
   const navbar = document.getElementById("main-navbar");
   const navCollapse = document.getElementById("mainNav");
   const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
@@ -269,36 +63,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ─── 9. INTERSECTION OBSERVER REVEALS ──────────────────────────
-  const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: "0px 0px -30px 0px",
-      }
-    );
-
-    reveals.forEach((item) => revealObserver.observe(item));
-  } else {
-    reveals.forEach((item) => item.classList.add("is-visible"));
-  }
-
-  // ─── 10. PROJECT CATEGORY FILTERING ────────────────────────────
+  // ─── 3. PROJECT CATEGORY FILTERING ────────────────────────────
   const filterTabs = document.querySelectorAll(".filter-tab");
   const projectItems = document.querySelectorAll(".project-item");
 
   function setProjectFilter(category) {
     filterTabs.forEach((tab) => {
-      tab.classList.toggle("is-active", tab.dataset.filter === category);
+      const active = tab.dataset.filter === category;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-pressed", String(active));
     });
 
     projectItems.forEach((item) => {
@@ -318,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ─── 11. CONTACT FORM ASYNC SUBMISSION ─────────────────────────
+  // ─── 4. CONTACT FORM ASYNC SUBMISSION ─────────────────────────
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
 
@@ -339,12 +112,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (formStatus) {
         formStatus.className = "form-feedback is-visible";
-        formStatus.textContent = "Sending your message...";
+        formStatus.textContent = "Sending your message…";
       }
 
       if (submitButton) {
         submitButton.disabled = true;
-        submitButton.innerHTML = `<span>Sending...</span>`;
+        submitButton.innerHTML = `<span>Sending…</span>`;
       }
 
       try {
@@ -364,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (formStatus) {
           formStatus.className = "form-feedback is-visible is-success";
-          formStatus.textContent = "Thank you! Your message has been sent successfully.";
+          formStatus.textContent = "Message sent. I will reply by email.";
         }
 
         contactForm.reset();
@@ -377,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (formStatus) {
           formStatus.className = "form-feedback is-visible is-error";
-          formStatus.textContent = "Direct submission encountered an error. Opening email client fallback...";
+          formStatus.textContent = "The message could not be sent. Opening your email app so you can send it from there…";
         }
 
         setTimeout(() => {
@@ -392,9 +165,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ─── 12. INTERACTIVE 3D HOLOGRAPHIC GEOMETRY ENGINE (60fps) ────
+  // ─── 5. INTERACTIVE 3D HOLOGRAPHIC GEOMETRY ENGINE (60fps) ────
   const canvas = document.getElementById("hero-particle-canvas");
-  if (canvas) {
+  if (canvas && window.matchMedia("(min-width: 992px)").matches) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let running = false;
     const ctx = canvas.getContext("2d");
     let width = (canvas.width = canvas.parentElement.offsetWidth);
     let height = (canvas.height = canvas.parentElement.offsetHeight);
@@ -446,12 +221,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // 3D Rotation State & Inertia
     let rotX = 0.3;
     let rotY = 0.4;
-    let velX = 0.003;
-    let velY = 0.005;
-    let isDragging = false;
-    let lastMouseX = 0;
-    let lastMouseY = 0;
-    let shockwave = 0;
 
     function rotate3D(v, rx, ry) {
       // Rotate around X
@@ -483,27 +252,15 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.clearRect(0, 0, width, height);
 
       // Center of 3D universe: positioned towards the right side on desktop
-      const cx = window.innerWidth < 992 ? width * 0.5 : width * 0.68;
+      const cx = window.innerWidth < 992 ? width * 0.5 : width * 0.76;
       const cy = height * 0.5;
 
-      // Inertia update
-      if (!isDragging) {
-        rotX += velX;
-        rotY += velY;
-        velX *= 0.98;
-        velY *= 0.98;
-        if (Math.abs(velX) < 0.002) velX = 0.002;
-        if (Math.abs(velY) < 0.003) velY = 0.003;
-      }
-
-      // Decay shockwave
-      if (shockwave > 0) shockwave *= 0.94;
+      rotX += 0.0012;
+      rotY += 0.002;
 
       // Rotate and Project Core Vertices
       const projected = vertices.map(v => {
-        const pulse = 1 + shockwave * 0.25;
-        const expanded = { x: v.x * pulse, y: v.y * pulse, z: v.z * pulse };
-        const rotated = rotate3D(expanded, rotX, rotY);
+        const rotated = rotate3D(v, rotX, rotY);
         return project3D(rotated, cx, cy);
       });
 
@@ -561,74 +318,28 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.fill();
       });
 
-      requestAnimationFrame(render3D);
+      if (running) requestAnimationFrame(render3D);
     }
 
-    // 3D Drag & Touch Controls
-    const heroSection = canvas.parentElement;
-    heroSection.addEventListener("mousedown", (e) => {
-      isDragging = true;
-      lastMouseX = e.clientX;
-      lastMouseY = e.clientY;
-    });
-
-    window.addEventListener("mousemove", (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - lastMouseX;
-      const dy = e.clientY - lastMouseY;
-      rotY += dx * 0.008;
-      rotX += dy * 0.008;
-      velY = dx * 0.004;
-      velX = dy * 0.004;
-      lastMouseX = e.clientX;
-      lastMouseY = e.clientY;
-    });
-
-    window.addEventListener("mouseup", () => {
-      isDragging = false;
-    });
-
-    // Touch support for mobile
-    heroSection.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 1) {
-        isDragging = true;
-        lastMouseX = e.touches[0].clientX;
-        lastMouseY = e.touches[0].clientY;
-      }
-    }, { passive: true });
-
-    window.addEventListener("touchmove", (e) => {
-      if (!isDragging || e.touches.length !== 1) return;
-      const dx = e.touches[0].clientX - lastMouseX;
-      const dy = e.touches[0].clientY - lastMouseY;
-      rotY += dx * 0.008;
-      rotX += dy * 0.008;
-      velY = dx * 0.004;
-      velX = dy * 0.004;
-      lastMouseX = e.touches[0].clientX;
-      lastMouseY = e.touches[0].clientY;
-    }, { passive: true });
-
-    window.addEventListener("touchend", () => {
-      isDragging = false;
-    });
-
-    // Click / Tap 3D Pulse
-    heroSection.addEventListener("click", () => {
-      shockwave = 1.0;
-    });
-
     window.addEventListener("resize", () => {
-      if (heroSection) {
-        width = canvas.width = heroSection.offsetWidth;
-        height = canvas.height = heroSection.offsetHeight;
-      }
+      width = canvas.width = canvas.parentElement.offsetWidth;
+      height = canvas.height = canvas.parentElement.offsetHeight;
+      if (reduceMotion) render3D();
     });
 
-    render3D();
+    // Draw one still frame for reduced motion; otherwise run only while the hero is on screen.
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      render3D();
+    } else {
+      new IntersectionObserver(([entry]) => {
+        const wasRunning = running;
+        running = entry.isIntersecting;
+        if (running && !wasRunning) render3D();
+      }).observe(canvas);
+    }
   }
 
-  // ─── 13. FLOATING BACK TO TOP WITH PROGRESS RING ───────────────
+  // ─── 6. FLOATING BACK TO TOP WITH PROGRESS RING ───────────────
   const backToTopBtn = document.getElementById("back-to-top-btn");
   const progressCircle = document.getElementById("progress-ring-circle");
   const circumference = 2 * Math.PI * 20; // 125.66
@@ -652,11 +363,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
 
     backToTopBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0 });
     });
   }
 
-  // ─── 14. NAVBAR SCROLLSPY ACTIVE LINK ──────────────────────────
+  // ─── 7. NAVBAR SCROLLSPY ACTIVE LINK ──────────────────────────
   const sections = document.querySelectorAll("section[id]");
   window.addEventListener("scroll", () => {
     const scrollY = window.pageYOffset;

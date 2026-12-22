@@ -8,23 +8,19 @@ A modern, high-performance developer portfolio showcasing full-stack web applica
 
 ## ✨ Features
 
-- **Dual Theme System:** Seamless Dark and Light theme toggle with `localStorage` persistence and system color scheme auto-detection.
-- **Cinematic Enter Gateway:** Interactive 0–100% preloader with a smooth entrance transition and staggered element reveals.
-- **Smart Custom Cursor:** Trailing magnetic cursor that adapts dynamically with contextual action labels (`Explore`, `Watch`, `Code`, `Open`, `Email`).
-- **3D Perspective Tilt & Magnetic Physics:** Subtle 60fps card tilt physics and magnetic attraction on primary interactive buttons.
-- **Scroll Progress Indicator:** Dynamic progress bar reflecting page scroll depth in real time.
-- **Filterable Projects Hub:** Instant client-side filtering by domain (*Full Stack & Backend*, *AI & Machine Learning*, *Frontend*, *Data & QA*).
-- **Responsive & Lightweight:** Optimized vanilla JavaScript and modular CSS tokens without heavy runtime dependencies or hardware lag.
-- **Async Contact Form:** Integrated with FormSubmit API for direct message delivery with asynchronous feedback and mailto fallback.
+- **Dark and light themes** with saved preference and system detection.
+- **Project filter** by area.
+- **Responsive and accessible:** skip link, visible focus, reduced-motion support.
+- **Contact form** through FormSubmit, with an email fallback.
 
 ---
 
 ## 🛠️ Built With
 
 - **Markup:** HTML5 (Semantic & Accessible)
-- **Styling:** Custom CSS3 (Design Tokens, Flexbox/Grid, Glassmorphism, 3D Transforms)
+- **Styling:** Custom CSS3 (Design Tokens, Flexbox/Grid, Glassmorphism)
 - **Framework:** Bootstrap 5 (Grid & Base Components)
-- **Typography:** Inter, Plus Jakarta Sans, JetBrains Mono
+- **Typography:** Inter, Plus Jakarta Sans
 - **Scripting:** Vanilla JavaScript (ES6+, IntersectionObserver, requestAnimationFrame)
 
 ---
@@ -48,11 +44,12 @@ portfolio/
 ├── css/
 │   └── style.css          # Core design tokens, dual theme, animations & responsive rules
 ├── js/
-│   └── main.js            # Preloader, constellation canvas, 3D tilt, filters & form handling
+│   └── main.js            # Theme, navigation, hero shape, filters & form handling
 ├── img/
 │   ├── favicon.svg        # Modern vector favicon
 │   ├── logo.svg           # Geometric brand logo
-│   └── mohammad_abushehada.png
+│   ├── mohammad_abushehada.jpg
+│   └── og-image.png
 ├── Mohammad_Abushehada_CV.pdf # Direct download curriculum vitae
 ├── index.html             # Semantic portfolio layout & structure
 └── README.md              # Project documentation
