@@ -1011,7 +1011,7 @@ html.light .navbar-toggler-icon {
   margin-bottom: 0.1rem;
 }
 
-.cert-content h4 {
+.cert-content h3 {
   font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 700;
@@ -1556,5 +1556,11 @@ html.light .form-feedback.is-error {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-content > .row {
+    --bs-gutter-x: 1.5rem;
   }
 }
